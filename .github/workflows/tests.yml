@@ -4,11 +4,9 @@ on:
     branches:
       - master
   workflow_dispatch:
-    branches:
-      - master
 jobs:
   run-tests:
-    runs-on: docker
+    runs-on: ubuntu-latest
     container:
       image: node:20
     steps:
@@ -18,7 +16,7 @@ jobs:
           apt-get install -y curl wget bash rlwrap unzip git
 
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
